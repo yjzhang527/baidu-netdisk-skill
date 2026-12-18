@@ -1,0 +1,12 @@
+*.exe
+*.zip
+*.tar.gz
+*.log
+*.tmp
+*.png
+.env*
+**/pcs_config.json
+**/pan-tools/
+**/.cache/
+.DS_Store
+Thumbs.db
