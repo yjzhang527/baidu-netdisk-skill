@@ -1,6 +1,6 @@
 ---
 name: baidu-netdisk
-description: 用自然语言管理百度网盘（百度云盘）。Manage Baidu Netdisk in natural language. Use for listing files, checking storage or metadata, creating folders, uploading, downloading, verifying transfers and QR login on Windows, macOS or Linux.
+description: 用自然语言管理百度网盘（百度云盘），搜索、移动、复制、重命名、删除和分享。Manage Baidu Netdisk in natural language. Use for file search, moves, copies, renames, deletion, sharing and revocation, listing, quota, metadata, folder creation, uploads, downloads, verification and QR login.
 license: MIT
 ---
 
@@ -34,7 +34,22 @@ Replace status with the following arguments. Both launchers provision the pinned
 | upload "/absolute/local/file" "/folder" | Upload one file, skip existing names |
 | download "/folder/file" "/absolute/new-directory" | Download to a fresh directory with an existing parent |
 
-Use native absolute local paths on Windows. Remote paths start with / on every OS. Treat remote paths literally. Avoid globs, traversal, credential paths and ambiguous destinations. For folder transfers agree the file set first. No delete, overwrite or share commands are exposed.
+| search "/folder" "keyword" | Recursive file-name search. Use / for all files. Does not find directories or file contents. |
+| move "/source" "/folder" | Move a single item into an existing folder |
+| copy "/source" "/folder" | Copy a single item into an existing folder |
+| rename "/source" "new name" | Rename in place, preserving the extension unless told otherwise |
+| delete "/source" CONFIRM | Send one item to the recycle bin |
+| share "/source" 7 CONFIRM | Create a password-protected link for 1, 7 or 30 days |
+| unshare "123456" CONFIRM | Revoke the specified numeric share ID |
+
+Use native absolute local paths on Windows. Remote paths start with / on every OS. Omit trailing slashes except for root. Avoid globs, traversal, credential paths and ambiguous destinations. For folder transfers agree the file set first.
+
+## Changes and links
+
+- Resolve search results to exact paths. Ask the user to choose between ambiguous matches. Inspect meta before changing anything. Never infer permission to mutate files from a search request.
+- For moves and copies use an existing directory. Check the final path before and after. Stop on conflicts. After a move or rename verify that the old path is absent. Never retry an uncertain write blindly.
+- Only pass CONFIRM when the user has explicitly authorized the exact action and item. If unclear, show the paths, directory scope (including descendants) and consequences and obtain confirmation. Never use broad deletion or share patterns. After deletion verify absence using meta (31066). Recovery depends on Baidu retention.
+- Before creating a link establish the duration with the user. Explain that anyone with the link and code can access the shared item. Return the generated link, extraction code, share ID and duration privately to the requester only. Do not publish, forward or log them. Revoke only by the exact share ID associated with the requested link. Report service-side restrictions.
 
 ## Verification
 

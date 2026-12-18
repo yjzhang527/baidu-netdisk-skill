@@ -47,7 +47,67 @@ elif [ ! -e "$bin" ]; then
   trap - EXIT
 fi
 [ -x "$bin" ] && [ "$(sha "$bin")" = "$exe_sha" ] || die "Invalid cached pant: $bin"
+# Single literal paths only: pant expands shell patterns even in quoted arguments.
+literal_path() {
+  case "$1" in /*) ;; *) die 'Expected /absolute/path' ;; esac
+  case "$1" in *'?'*|*'*'*|*'['*|*']'*|*'\'*|*'//'*|*'"'*) die 'Unsafe remote path' ;; esac
+  case "$1/" in */./*|*/../*) die 'Traversal is not allowed' ;; esac
+  if [ "$1" != / ] && [ "${1%/}" != "$1" ]; then die 'Omit trailing slash'; fi
+  [ "$(printf %s "$1" | LC_ALL=C tr -d '[:cntrl:]')" = "$1" ] || die 'Control character'
+}
+source_item() {
+  literal_path "$1"
+  [ "$1" != / ] || die 'Root is protected'
+  "$bin" meta "$1" >/dev/null || die 'Source unavailable'
+}
+directory() {
+  literal_path "$1"
+  meta=$("$bin" meta "$1") || die 'Destination unavailable'
+  printf '%s\n' "$meta" | grep -Eq '类型[[:space:]]+目录' || die 'Expected an existing directory'
+}
+vacant() {
+  if result=$("$bin" meta "$1" 2>&1); then die "Already exists: $1"; fi
+  case "$result" in *'代码: 31066,'*) ;; *) die 'Cannot verify destination' ;; esac
+}
 case "${1:-status}" in
+  search)
+    [ "$#" = 3 ] && [ -n "$3" ] || die 'search /DIR KEYWORD'
+    literal_path "$2"
+    case "$3" in -*) die 'Invalid keyword' ;; esac
+    exec "$bin" search -r "--path=$2" "$3" ;;
+  move|copy|rename)
+    [ "$#" = 3 ] || die 'Expected source and destination'
+    source_item "$2"
+    if [ "$1" = rename ]; then
+      case "$3" in ''|*/*) die 'Expected a basename' ;; esac
+      target="${2%/*}/$3"
+      literal_path "$target"
+      op=rename
+      dest=$target
+    else
+      directory "$3"
+      target="${3%/}/${2##*/}"
+      case "$target/" in "$2/"*) die 'Source equals or contains target' ;; esac
+      dest=$3
+      if [ "$1" = move ]; then op=mv; else op=cp; fi
+    fi
+    vacant "$target"
+    "$bin" "$op" "$2" "$dest" || exit 1
+    "$bin" meta "$target" >/dev/null || die 'Write attempted; verify destination before retrying'
+    exit 0 ;;
+  delete)
+    [ "$#" = 3 ] && [ "$3" = CONFIRM ] || die 'delete /ITEM CONFIRM'
+    source_item "$2"
+    exec "$bin" rm "$2" ;;
+  share)
+    [ "$#" = 4 ] && [ "$4" = CONFIRM ] || die 'share /ITEM DAYS CONFIRM'
+    case "$3" in 1|7|30) ;; *) die 'Expected 1, 7 or 30 days' ;; esac
+    source_item "$2"
+    exec "$bin" share set --period "$3" "$2" ;;
+  unshare)
+    [ "$#" = 3 ] && [ "$3" = CONFIRM ] || die 'unshare ID CONFIRM'
+    case "$2" in ''|0*|*[!0-9]*) die 'Invalid share ID' ;; esac
+    exec "$bin" share cancel "$2" ;;
   install) exec "$bin" --version ;;
   status) exec "$bin" quota ;;
   login) exec "$bin" login -qr ;;

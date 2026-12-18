@@ -26,6 +26,14 @@ The launcher checks for a matching [pant v5.0.1](https://github.com/qwerprog/pan
 
 Transfers handle one file at a time. Uploads skip existing names. Downloads require a fresh local directory. A round-trip check consumes bandwidth. Remote MD5 values can differ from local values.
 
+## File management in v1.1
+
+Search recursively by filename with `search "/" "keyword"`. Use `move` or `copy` with one source path and an existing destination folder. Use `rename` with a basename. Conflicting names stop the operation.
+
+Use `delete "/item" CONFIRM` to send an item to the recycle bin. Retention depends on Baidu. Use `share "/item" 7 CONFIRM` for a link with an automatically generated access code (1, 7 or 30 days). Revoke it with `unshare "123456" CONFIRM` using the actual share ID. Authorize only specific items, including any folder contents. Keep links and codes private.
+
+The six CI jobs also run `go run tests/operations.go` against an isolated fake client. This checks command dispatch and safety guards without modifying a real account. Go is only a test dependency.
+
 ## Requirements and trust
 
 Windows uses PowerShell 5.1+ and .NET. macOS and Linux use POSIX sh, curl, awk, unzip or tar with gzip, and shasum or sha256sum. All three platforms support x64 and ARM64. The [command reference](skills/baidu-netdisk/SKILL.md) covers both launchers. CI tests installation, cache reuse and tamper rejection without signing in.

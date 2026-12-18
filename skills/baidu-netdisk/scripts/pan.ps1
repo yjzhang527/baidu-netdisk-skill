@@ -1,4 +1,4 @@
-param([string]$Action='status',[string]$First,[string]$Second)
+param([string]$Action='status',[string]$First,[string]$Second,[string]$Third)
 $ErrorActionPreference='Stop'
 [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
 $version='v5.0.1'
@@ -43,7 +43,67 @@ if($found -and (Test-PantDigest $found.Source $exeHash)){
 if(!(Test-PantDigest $bin $exeHash)){throw "Invalid cached pant: $bin"}
 if($args.Count){throw 'Unexpected extra arguments'}
 if($Action -in 'ls','meta','mkdir','download' -and $First -notlike '/*'){throw 'Expected /remote/path'}
+function Assert-LiteralPath([string]$Path){
+  if(!$Path.StartsWith('/') -or $Path -match '[*?\[\]\\"\x00-\x1f\x7f]|//|/\.{1,2}(/|$)' -or
+    ($Path.Length -gt 1 -and $Path.EndsWith('/'))){throw 'Expected a literal absolute path without trailing slash'}
+}
+function Assert-Source([string]$Path){
+  Assert-LiteralPath $Path
+  if($Path -eq '/'){throw 'Root is protected'}
+  & $bin meta $Path > $null
+  if($LASTEXITCODE){throw 'Source unavailable'}
+}
+function Assert-Vacant([string]$Path){
+  $ErrorActionPreference='Continue'
+  $PSNativeCommandUseErrorActionPreference=$false
+  $result=(& $bin meta $Path 2>&1 | Out-String)
+  if(!$LASTEXITCODE){throw "Already exists: $Path"}
+  if($result -notmatch '\u4ee3\u7801: 31066,'){throw 'Cannot verify destination'}
+}
 switch($Action){
+  search {
+    Assert-LiteralPath $First
+    if(!$Second -or $Second.StartsWith('-') -or $Third){throw 'search /DIR KEYWORD'}
+    & $bin search -r "--path=$First" $Second
+  }
+  {$_ -in 'move','copy','rename'} {
+    if(!$Second -or $Third){throw 'Expected source and destination'}
+    Assert-Source $First
+    if($Action -eq 'rename'){
+      if($Second.Contains('/')){throw 'Expected a basename'}
+      $target=$First.Substring(0,$First.LastIndexOf('/')+1)+$Second
+      Assert-LiteralPath $target
+      $op='rename'
+      $dest=$target
+    }else{
+      Assert-LiteralPath $Second
+      $info=(& $bin meta $Second | Out-String)
+      if($LASTEXITCODE -or $info -notmatch '\u7c7b\u578b\s+\u76ee\u5f55'){throw 'Expected an existing directory'}
+      $target=$Second.TrimEnd('/')+$First.Substring($First.LastIndexOf('/'))
+      if(("$target/").StartsWith("$First/",[StringComparison]::Ordinal)){throw 'Source equals or contains target'}
+      $dest=$Second
+      $op=if($Action -eq 'move'){'mv'}else{'cp'}
+    }
+    Assert-Vacant $target
+    & $bin $op $First $dest
+    if($LASTEXITCODE){throw 'Operation failed'}
+    & $bin meta $target > $null
+    if($LASTEXITCODE){throw 'Write attempted; verify destination before retrying'}
+  }
+  delete {
+    if($Second -cne 'CONFIRM' -or $Third){throw 'delete /ITEM CONFIRM'}
+    Assert-Source $First
+    & $bin rm $First
+  }
+  share {
+    if($Third -cne 'CONFIRM' -or $Second -notin '1','7','30'){throw 'share /ITEM 1|7|30 CONFIRM'}
+    Assert-Source $First
+    & $bin share set --period $Second $First
+  }
+  unshare {
+    if($First -cnotmatch '^[1-9][0-9]*$' -or $Second -cne 'CONFIRM' -or $Third){throw 'unshare ID CONFIRM'}
+    & $bin share cancel $First
+  }
   install { & $bin --version }
   status { & $bin quota }
   login {
