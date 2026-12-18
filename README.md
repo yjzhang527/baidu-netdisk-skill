@@ -1,18 +1,52 @@
-# Baidu Netdisk Skill · 百度网盘
+<div align="center">
 
-面向支持 [Agent Skills](https://agentskills.io/) 且能运行本地命令的 AI 助手。用自然语言查询百度网盘、创建目录、上传和下载单个文件。支持中文路径，复用当前用户的 pant 登录状态。非百度官方项目。
+# Baidu Netdisk Skill
 
-> “把本地 report.pdf 上传到网盘 /项目资料/，遇到同名文件就停下，完成后核对大小。”
+**让 AI 助手把文件送到你已有的百度网盘目录**
 
-## 安装
+[![CI](https://github.com/yjzhang527/baidu-netdisk-skill/actions/workflows/smoke.yml/badge.svg?branch=main)](https://github.com/yjzhang527/baidu-netdisk-skill/actions/workflows/smoke.yml)
+[![Release](https://img.shields.io/github/v/release/yjzhang527/baidu-netdisk-skill?color=1769e0)](https://github.com/yjzhang527/baidu-netdisk-skill/releases/latest)
+[![MIT](https://img.shields.io/badge/license-MIT-167859)](LICENSE)
 
-执行以下命令，按提示选择 Codex、Claude Code 或其他兼容宿主。使用此安装方式需要 npx。安装器完成后可重启宿主或刷新技能列表。
+Windows · macOS · Linux &nbsp; | &nbsp; x64 · ARM64
+
+[快速开始](#快速开始) · [使用示例](#使用示例) · [手动安装](#手动安装) · [English](README.en.md)
+
+</div>
+
+在 Codex、Claude Code 等支持 [Agent Skills](https://agentskills.io/) 和本地命令的助手中，用中文描述要上传或下载的文件。首次使用自动安装 [pant](https://github.com/qwerprog/pan-tools)，手机扫码后复用本机会话。无需百度网盘桌面客户端或开发者 API Key。
+
+> **授权提示**　这是非官方项目。扫码后，pant 可以访问账号中其他目录的文件。请仅在可信设备和可信 Agent 中使用，勿向聊天发送二维码或登录凭据。
+
+## 快速开始
+
+在终端运行以下命令，按提示选择要安装到的 Agent。使用此方式需要 npx。
 
 ```sh
 npx skills add yjzhang527/baidu-netdisk-skill --skill baidu-netdisk
 ```
 
-也可以直接复制整个 [skills/baidu-netdisk](skills/baidu-netdisk) 目录，保留子目录。手工安装不需要 Node.js。只需选择一种方式。
+刷新技能列表或重启 Agent，然后试试这条只读指令。
+
+> 使用 baidu-netdisk 检查我的百度网盘登录状态。未登录时提示我扫码。登录成功后列出根目录的文件夹。
+
+扫码时请保持登录进程运行，在手机上确认。Windows 会打开二维码窗口，macOS 和 Linux 在终端显示二维码。已有有效的 pant 会话时会直接复用。
+
+## 使用示例
+
+| 目标 | 可以直接发给 Agent 的指令 |
+| --- | --- |
+| 查找文件 | 列出网盘 `/项目资料` 里的 PDF，按大小排序。 |
+| 创建目录 | 在网盘 `/项目资料` 下新建文件夹「交付版本」。 |
+| 上传文件 | 把当前目录的 `report.pdf` 上传到 `/项目资料/交付版本`，遇到同名文件就停下。 |
+| 下载文件 | 把网盘 `/项目资料/交付版本/report.pdf` 下载到本地新建的 `报告副本` 目录。 |
+| 核对内容 | 把刚才上传的文件回下载到临时目录，比较两份文件的 SHA-256。 |
+
+上传和下载以单个文件为单位。默认跳过同名文件。回下载校验会产生额外流量，适合交付前核对重要文件。
+
+## 手动安装
+
+从 [Releases](https://github.com/yjzhang527/baidu-netdisk-skill/releases/latest) 下载独立 Skill 压缩包，解压后将含有 `SKILL.md` 的整个 `baidu-netdisk` 文件夹放到下表路径。也可以直接复制仓库中的 [skills/baidu-netdisk](skills/baidu-netdisk) 目录。无需 Node.js。
 
 | 宿主 | 个人安装目录 |
 | --- | --- |
@@ -21,6 +55,10 @@ npx skills add yjzhang527/baidu-netdisk-skill --skill baidu-netdisk
 | 其他支持 Agent Skills 的宿主 | 将含 SKILL.md 的目录放到对应技能搜索路径 |
 
 标准 Skill 文件没有统一的安装后执行机制。首次调用任何命令时，启动脚本会检查并自动准备唯一的外部客户端 [pant v5.0.1](https://github.com/qwerprog/pan-tools/releases/tag/v5.0.1)。若要在安装阶段准备好依赖，告诉 Agent “安装这个 Skill 并运行 install 做自检”，或从仓库根目录运行下方命令。宿主可能需要批准网络或执行权限。
+
+## 在终端单独运行
+
+以下示例以仓库根目录为起点。使用独立安装包时，将脚本路径改为解压目录下的 `scripts/pan.ps1` 或 `scripts/pan.sh`。
 
 ### Windows PowerShell 5.1 或 PowerShell 7
 
@@ -79,6 +117,6 @@ sh "$pan" upload "$HOME/report.pdf" "/项目资料"
 
 本仓库的脚本和说明采用 [MIT](LICENSE)。上游 [pan-tools](https://github.com/qwerprog/pan-tools) 是独立第三方项目，发行包自带 Apache-2.0 LICENSE 与 NOTICE。本仓库不包含其可执行文件或源码。百度网盘接口和认证机制可能变化。
 
-## English quick start
+## 反馈
 
-Copy `skills/baidu-netdisk` into a compatible agent's skills directory or run `npx skills add yjzhang527/baidu-netdisk-skill --skill baidu-netdisk`. Ask your agent to check your Baidu Netdisk session. The first invocation provisions a hash-pinned pant CLI. Scan the QR code privately if needed. The launchers share the command contract documented in [SKILL.md](skills/baidu-netdisk/SKILL.md). This unofficial integration requires a trusted local shell, HTTPS access and a Baidu account.
+遇到问题请[提交 Issue](https://github.com/yjzhang527/baidu-netdisk-skill/issues)，附上操作系统、CPU 架构、Agent 名称、复现步骤和脱敏报错。请勿上传真实网盘文件或账号配置。
