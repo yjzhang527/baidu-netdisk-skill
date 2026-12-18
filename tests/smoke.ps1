@@ -13,5 +13,8 @@ $bin=Get-ChildItem $tmp -Filter pant.exe -File -Recurse | Select-Object -First 1
 $ErrorActionPreference='Continue'
 $result=& powershell.exe -NoProfile -File $pan install 2>&1
 if($LASTEXITCODE -eq 0 -or "$result" -notmatch 'Invalid cached pant'){throw 'Integrity check failed'}
+$ErrorActionPreference='Stop'
 Remove-Item -LiteralPath $bin.FullName
 Write-Output 'First install, reuse and tamper rejection passed.'
+# The deliberately rejected binary left a nonzero native exit code.
+exit 0
