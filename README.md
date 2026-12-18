@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="skills/baidu-netdisk/assets/icon.png" width="96" alt="百度网盘助手" />
+
 # Baidu Netdisk Skill
 
 **用自然语言管理百度网盘**

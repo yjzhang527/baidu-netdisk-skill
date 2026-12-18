@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Cloud chat">
+  <defs>
+    <linearGradient id="sky" x2=".82" y2="1">
+      <stop stop-color="#15b8ff"/><stop offset=".6" stop-color="#1460ee"/><stop offset="1" stop-color="#2837bc"/>
+    </linearGradient>
+    <linearGradient id="snow" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#dbf3ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#sky)"/>
+  <path d="M161 391a91 91 0 0 1-7-182 116 116 0 0 1 225 21 82 82 0 0 1-17 161h-91l-81 49q-11 6-11-7v-42Z" fill="#1827ac" opacity=".26"/>
+  <path d="M161 370a91 91 0 0 1-7-182 116 116 0 0 1 225 21 82 82 0 0 1-17 161h-91l-81 49q-11 6-11-7v-42Z" fill="url(#snow)"/>
+  <path d="m164 239 40 37-40 37m84-2h82" fill="none" stroke="#155ee7" stroke-width="25" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M316 169q5 36 41 41-36 5-41 41-5-36-41-41 36-5 41-41" fill="#04acce"/>
+</svg>

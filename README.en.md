@@ -1,3 +1,5 @@
+<img src="skills/baidu-netdisk/assets/icon.png" width="96" alt="Baidu Netdisk Skill" />
+
 # Baidu Netdisk Skill
 
 [Skills.sh](https://skills.sh/yjzhang527/baidu-netdisk-skill/baidu-netdisk) · [Live account validation report (Chinese)](docs/validation-v1.1.0.md)
