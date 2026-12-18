@@ -1,4 +1,4 @@
 interface:
   display_name: "Baidu Netdisk · 百度网盘"
-  short_description: "Upload, download and verify Baidu Netdisk files with pant"
-  default_prompt: "Use $baidu-netdisk to check my session and list a requested folder."
+  short_description: "用自然语言管理百度网盘，查看容量、列出文件、创建目录、上传和下载"
+  default_prompt: "用 $baidu-netdisk 看看我的百度网盘还剩多少空间，列出根目录下的文件夹。"

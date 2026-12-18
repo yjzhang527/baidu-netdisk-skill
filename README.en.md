@@ -1,8 +1,12 @@
 # Baidu Netdisk Skill
 
+**Manage Baidu Netdisk in natural language.**
+
 [简体中文](README.md) · [Releases](https://github.com/yjzhang527/baidu-netdisk-skill/releases/latest) · [CI](https://github.com/yjzhang527/baidu-netdisk-skill/actions/workflows/smoke.yml)
 
-Ask Codex, Claude Code or another local [Agent Skills](https://agentskills.io/) host to list folders, create directories and move individual files between your computer and existing Baidu Netdisk folders. No desktop client or developer API key is required.
+> “List the files in /Projects by size. Create a Deliverables folder there and upload report.pdf from my current directory.”
+
+Ask Codex, Claude Code or another local [Agent Skills](https://agentskills.io/) host to check storage, list files, create folders, upload, download or verify a file. No desktop client or developer API key is required.
 
 ## Installation
 

@@ -2,7 +2,7 @@
 
 # Baidu Netdisk Skill
 
-**让 AI 助手把文件送到你已有的百度网盘目录**
+**用自然语言管理百度网盘**
 
 [![CI](https://github.com/yjzhang527/baidu-netdisk-skill/actions/workflows/smoke.yml/badge.svg?branch=main)](https://github.com/yjzhang527/baidu-netdisk-skill/actions/workflows/smoke.yml)
 [![Release](https://img.shields.io/github/v/release/yjzhang527/baidu-netdisk-skill?color=1769e0)](https://github.com/yjzhang527/baidu-netdisk-skill/releases/latest)
@@ -14,7 +14,13 @@ Windows · macOS · Linux &nbsp; | &nbsp; x64 · ARM64
 
 </div>
 
-在 Codex、Claude Code 等支持 [Agent Skills](https://agentskills.io/) 和本地命令的助手中，用中文描述要上传或下载的文件。首次使用自动安装 [pant](https://github.com/qwerprog/pan-tools)，手机扫码后复用本机会话。无需百度网盘桌面客户端或开发者 API Key。
+> “看看网盘里的「项目资料」有哪些文件，帮我按大小列出来。”
+>
+> “在「项目资料」里建个「交付版本」文件夹，把当前目录的报告.pdf 传进去。”
+
+直接告诉 AI 你想做什么，就能查看网盘容量、列出文件、创建目录、上传下载和核对文件内容。支持 Codex、Claude Code 等能运行本地命令的 [Agent Skills](https://agentskills.io/) 助手。
+
+首次使用自动安装 [pant](https://github.com/qwerprog/pan-tools)，手机扫码后复用本机会话。无需百度网盘桌面客户端或开发者 API Key。
 
 > **授权提示**　这是非官方项目。扫码后，pant 可以访问账号中其他目录的文件。请仅在可信设备和可信 Agent 中使用，勿向聊天发送二维码或登录凭据。
 

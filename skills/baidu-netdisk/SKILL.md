@@ -1,6 +1,6 @@
 ---
 name: baidu-netdisk
-description: Manage Baidu Netdisk (百度网盘、百度云盘) with pant. Use when users request cloud file uploads, downloads, folder listing or creation, metadata, quota, QR login or transfer verification on Windows, macOS or Linux.
+description: 用自然语言管理百度网盘（百度云盘）。Manage Baidu Netdisk in natural language. Use for listing files, checking storage or metadata, creating folders, uploading, downloading, verifying transfers and QR login on Windows, macOS or Linux.
 license: MIT
 ---
 
