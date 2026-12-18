@@ -1,5 +1,7 @@
 # Baidu Netdisk Skill
 
+[Skills.sh](https://skills.sh/yjzhang527/baidu-netdisk-skill/baidu-netdisk) · [Live account validation report (Chinese)](docs/validation-v1.1.0.md)
+
 **Manage Baidu Netdisk in natural language.**
 
 [简体中文](README.md) · [Releases](https://github.com/yjzhang527/baidu-netdisk-skill/releases/latest) · [CI](https://github.com/yjzhang527/baidu-netdisk-skill/actions/workflows/smoke.yml)

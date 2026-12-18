@@ -12,6 +12,8 @@ Windows · macOS · Linux &nbsp; | &nbsp; x64 · ARM64
 
 [快速开始](#快速开始) · [使用示例](#使用示例) · [手动安装](#手动安装) · [English](README.en.md)
 
+[Skills.sh](https://skills.sh/yjzhang527/baidu-netdisk-skill/baidu-netdisk) · [真实网盘测试记录](docs/validation-v1.1.0.md)
+
 </div>
 
 > “看看网盘里的「项目资料」有哪些文件，帮我按大小列出来。”
